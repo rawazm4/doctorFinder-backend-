@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: doctor-finder
+    env: java
+    buildCommand: ./mvnw clean install
+    startCommand: java -jar target/*.jar
+    runtime: java17
+    plan: free
+    envVars:
+      - key: RENDER_SECRET_FILE
+        value: .env
+
+  - type: database
+    name: mysql
+    plan: free
+    runtime: mysql
+    envVars:
+      - key: MYSQL_ROOT_PASSWORD
+        value: CHANGE_ME
+      - key: MYSQL_DATABASE
+        value: CHANGE_ME
+      - key: MYSQL_USER
+        value: CHANGE_ME
+      - key: MYSQL_PASSWORD
+        value: CHANGE_ME
